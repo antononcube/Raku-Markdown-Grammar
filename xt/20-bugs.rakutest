@@ -1,0 +1,38 @@
+use v6.d;
+use Test;
+
+# use lib <. lib>;
+use Markdown::Grammar;
+
+#===========================================================
+
+plan *;
+
+#-----------------------------------------------------------
+## 1
+#-----------------------------------------------------------
+# See: https://github.com/antononcube/Raku-Markdown-Grammar/issues/9
+
+# This test passes
+my $mtext1 = q:to/END/;
+## A table
+
+|  A  |  B  |  D  |  E  |
+| --- | --- | --- | --- |
+| (Gamertag, ...) | (Windows, macOS, Linux, ...) | (10, 11, 12.7.6, Ubuntu 24.10, ...) | (1,2,4,8,16,...) |
+END
+
+ok from-markdown($mtext1, to => 'HTML'), 'Table with 4 columns';
+
+# This test does hangs / does not pass
+my $mtext2 = q:to/END/;
+## A table
+
+|  A  |  B  |  D  |  E  |  F  |  G  |  H  |
+| --- | --- | --- | --- | --- | --- | --- |
+| (Gamertag, ...) | (Windows, macOS, Linux, ...) | (10, 11, 12.7.6, Ubuntu 24.10, ...) | (1,2,4,8,16,...) | (in GHz) | (Intel, AMD, Apple, ...) | (Intel, Nvidia, AMD, ...) |
+END
+
+ok from-markdown($mtext2, to => 'HTML'), 'Table with 7 columns';
+
+done-testing;
